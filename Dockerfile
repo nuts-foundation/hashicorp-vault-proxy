@@ -1,5 +1,5 @@
 # golang alpine
-FROM golang:1.27.4-alpine AS builder
+FROM golang:1.27.5-alpine AS builder
 
 ARG TARGETARCH
 ARG TARGETOS
@@ -18,7 +18,7 @@ COPY . .
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -ldflags="-w -s" -o /opt/hashicorp-vault-proxy
 
 # alpine
-FROM alpine:3.25.0
+FROM alpine:3.25.1
 RUN apk update \
   && apk add --no-cache \
              tzdata \
